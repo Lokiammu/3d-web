@@ -1,38 +1,175 @@
+/* src/App.css */
+/* @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap"); */
+
+@import url("https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&family=Noto+Serif+Telugu:wght@100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=SUSE:wght@100..800&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&family=Libertinus+Serif+Display&family=Noto+Serif+Telugu:wght@100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=SUSE:wght@100..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Edu+AU+VIC+WA+NT+Dots:wght@400..700&family=Libertinus+Serif+Display&family=Noto+Serif+Telugu:wght@100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=SUSE:wght@100..800&family=Story+Script&display=swap');
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  margin: 0;
+  font-family: ""Edu AU VIC WA NT Dots",";
+  min-height: 100vh;
+}
+
 .App {
   text-align: center;
+  color: #ffffff; /* White text for better contrast on dark background */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.content {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-top: 6rem; /* Add top padding for fixed header */
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.main-content {
+  margin-top: 2rem;
+}
+
+.main-header {
+  height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  padding-top: 2rem;
 }
 
-.App-link {
-  color: #61dafb;
+/* Old header styles removed - now using Header component */
+
+/* Modern heading styles with better colors */
+h1,
+h2 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes App-logo-spin {
+h2 {
+  font-size: 3rem;
+}
+
+/* Hero subtitle styling */
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: #e8f4fd;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* Subtitle with better contrast */
+.subtitle {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #e8f4fd;
+}
+
+p {
+  color: #f0f8ff; /* Light blue-white for better readability */
+}
+
+p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* Modern footer styling */
+footer {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  color: #ffffff;
+}
+
+/* Hero Title with modern gradient */
+.header-title {
+  font-size: 4.5rem;
+  background: linear-gradient(90deg, #3b05c4, #e7ebe8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  
+  margin-bottom: 1rem;
+  animation: fadeInDown 1s ease;
+  text-shadow: none;
+}
+
+/* Section cards with glassmorphism effect */
+section {
+  min-height: 80vh;
+  background: rgba(255, 255, 255, 0.1);
+ 
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 3rem;
+  margin: 2rem 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Feature sections with enhanced styling */
+.feature-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00d4ff, #7c3aed);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.feature-section:hover::before {
+  opacity: 1;
+}
+
+/* Smooth fade animations */
+@keyframes fadeInDown {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(-30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+/* Modern button styling */
+.buy-now {
+  background: linear-gradient(90deg, #5abac7, #3aa2ed);
+  color: white !important;
+  padding: 0.9rem 2rem !important;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.buy-now:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+  background: linear-gradient(90deg, #00b8e6, #6d28d9);
 }
